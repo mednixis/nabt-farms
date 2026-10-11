@@ -1,272 +1,249 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nabt Farms &mdash; Hydroponic Microgreens &amp; Batavia Lettuce | Egypt</title>
-<meta name="description" content="Nabt Farms grows hydroponic microgreens and Batavia lettuce outside Cairo. Zero pesticides, year-round supply, cut to order and delivered the same day to restaurants, hotels and retailers across Egypt.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nabt Farms | Hydroponic Microgreens and Lettuce in Cairo</title>
+<meta name="description" content="Nabt Farms grows hydroponic microgreens and lettuce in Greater Cairo with no pesticides. Green and red Batavia, romaine, radish, arugula, basil, sunflower and more, cut and delivered the same day.">
 <link rel="canonical" href="https://www.nabtfarms.com/">
-<meta name="theme-color" content="#071410">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071410'/%3E%3Cpath d='M16 28V16' stroke='%237FE38A' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16 16C8.5 13 7.5 5.5 16 2.5c8.5 3 7.5 10.5 0 13.5Z' fill='%237FE38A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F7F1E6">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nabt Farms">
-<meta property="og:title" content="Nabt Farms &mdash; Hydroponic Microgreens &amp; Batavia Lettuce">
-<meta property="og:description" content="Two crops, grown properly. Hydroponic microgreens and Batavia lettuce, cut to order and delivered the same day across Egypt.">
+<meta property="og:title" content="Nabt Farms | Hydroponic Microgreens and Lettuce in Cairo">
+<meta property="og:description" content="Cut this morning, in your kitchen the same day. Hydroponic microgreens and lettuce grown in Greater Cairo with no pesticides.">
 <meta property="og:url" content="https://www.nabtfarms.com/">
+<meta property="og:image" content="https://www.nabtfarms.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_EG">
+<meta property="og:locale:alternate" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.nabtfarms.com/og-image.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Reem+Kufi:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Markazi+Text:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"Organization",
-  "name":"Nabt Farms",
-  "alternateName":"\u0645\u0632\u0627\u0631\u0639 \u0646\u0628\u062A",
-  "url":"https://www.nabtfarms.com/",
-  "email":"contact@nabtfarms.com",
-  "description":"Hydroponic grower of microgreens and Batavia lettuce supplying restaurants, hotels and retailers in Egypt.",
-  "address":{"@type":"PostalAddress","addressCountry":"EG","addressRegion":"Greater Cairo"},
-  "areaServed":"Egypt"
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Nabt Farms",
+  "alternateName": "مزارع نبت",
+  "url": "https://www.nabtfarms.com/",
+  "logo": "https://www.nabtfarms.com/nabt-logo.png",
+  "email": "contact@nabtfarms.com",
+  "description": "Hydroponic grower of microgreens and lettuce in Greater Cairo, supplying restaurants, hotels, retailers and households.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "EG",
+    "addressRegion": "Greater Cairo"
+  },
+  "areaServed": "Egypt",
+  "sameAs": [
+    "https://www.instagram.com/nabtfarms/"
+  ]
 }
 </script>
 </head>
 <body>
-
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="scrim" aria-hidden="true"></div>
-
-<!-- leaf glyph set ---------------------------------------------------- -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <g id="lf-oval" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M24 44V27"/>
-      <path d="M24 27C13 24 11 13 24 5c13 8 11 19 0 22Z"/>
-      <path d="M24 27V8"/>
-    </g>
-    <g id="lf-lobed" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M24 44V28"/>
-      <path d="M24 28c-5-1-7-5-5-7-5-1-6-6-1-7-3-4 1-8 6-6 5-2 9 2 6 6 5 1 4 6-1 7 2 2 0 6-5 7Z"/>
-      <path d="M24 28V9"/>
-    </g>
-    <g id="lf-tendril" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M24 44V22"/>
-      <path d="M24 22c-6-1-10-6-7-11 5 1 8 6 7 11Z"/>
-      <path d="M24 22c6-1 10-6 7-11-5 1-8 6-7 11Z"/>
-      <path d="M24 20c0-6 3-11 7-13 3-1 4 2 2 3"/>
-    </g>
-    <g id="lf-spade" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M24 44V26"/>
-      <path d="M24 26c-7-4-8-14 0-22 8 8 7 18 0 22Z"/>
-      <path d="M24 26V7"/>
-    </g>
-    <g id="lf-round" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M24 44c0-8-2-12-2-15"/>
-      <path d="M22 29C12 27 9 17 18 11c9-5 18 1 16 10-1 6-6 9-12 8Z"/>
-      <path d="M22 29c3-6 7-11 11-14"/>
-    </g>
-    <g id="lf-lacy" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M24 44V21"/>
-      <path d="M24 22c-5 0-9-3-9-7 4-1 8 2 9 6"/>
-      <path d="M24 22c5 0 9-3 9-7-4-1-8 2-9 6"/>
-      <path d="M24 19c-3-4-3-9 0-13 3 4 3 9 0 13Z"/>
-    </g>
-    <g id="lf-heart" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M24 44V28"/>
-      <path d="M24 28C13 22 11 11 18 8c3-1.5 5 0 6 2 1-2 3-3.5 6-2 7 3 5 14-6 20Z"/>
-      <path d="M24 28V11"/>
-    </g>
-    <g id="lf-grass" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 44c-2-12-1-26 3-37"/>
-      <path d="M24 44c0-14 0-28 1-39"/>
-      <path d="M30 44c2-12 1-24-2-35"/>
-    </g>
-  </defs>
-</svg>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Nabt Farms, home">
-      <img class="brand-mark" src="/nabt-logo-cream.png" alt="" width="40" height="40">
-      <span class="brand-en">Nabt Farms</span>
+<header class="site">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Nabt Farms home">
+      <img class="seal" src="/nabt-logo.png" alt="" width="104" height="104">
+      <div class="wm"><b>Nabt Farms</b><span>مزارع نبت</span></div>
     </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#microgreens">Microgreens</a></li>
-      <li><a href="#lettuce">Lettuce</a></li>
-      <li><a href="#how">How we grow</a></li>
-      <li><a href="#standards">Standards</a></li>
-    </ul>
-    <a class="nav-cta" href="#contact">Request a quote</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a href="#microgreens" data-t="nav.micro">Microgreens</a>
+      <a href="#lettuce" data-t="nav.lettuce">Lettuce</a>
+      <a href="#how" data-t="nav.how">How we grow</a>
+      <a href="#chefs" data-t="nav.chefs">For chefs</a>
+      <a href="#home" data-t="nav.home">For home</a>
+    </nav>
+    <div class="hdr-actions">
+      <button type="button" class="btn small menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" data-t="nav.menu">Menu</button>
+      <button type="button" class="btn small lang" id="langBtn" aria-label="Switch language">عربي</button>
+      <a class="btn small solid cta-hdr" href="#chefs" data-t="nav.cta">Request a sample</a>
+    </div>
   </div>
 </header>
 
-<div class="shell" id="top">
-
-  <!-- hero ---------------------------------------------------------- -->
-  <section class="hero wrap">
-    <div class="hero-in">
-      <p class="eyebrow">Hydroponic farm &middot; Greater Cairo</p>
-      <h1>We grow two things. <em>Properly.</em></h1>
-      <p class="lead">Microgreens and Batavia lettuce, grown hydroponically without pesticides, cut to order and delivered to your kitchen the same day.</p>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#contact">Request a sample box
-          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#microgreens">See the varieties</a>
+<main id="top">
+<section class="hero">
+  <div class="in">
+    <div class="copy">
+      <span class="eyebrow" data-t="hero.eyebrow">Hydroponic farm · Greater Cairo · Opening soon</span>
+      <h1 data-t="hero.h">Cut this morning. In your kitchen the same day.</h1>
+      <p data-t="hero.p">Nabt grows microgreens and lettuce in water, without pesticides, a short drive from your kitchen. Our first harvest is coming soon.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#chefs" data-t="hero.b1">For chefs and retailers</a>
+        <a class="btn" href="#home" data-t="hero.b2">Join the home list</a>
       </div>
+      <p class="motto" data-t="motto">From better farming comes better living.</p>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><i></i>Scroll</div>
-  </section>
-
-  <!-- readout ------------------------------------------------------- -->
-  <div class="readout">
-    <div class="wrap readout-in">
-      <span class="readout-label">Typical grow-room conditions</span>
-      <span class="metric"><b data-metric="ec">1.82</b><span>EC mS/cm</span></span>
-      <span class="metric"><b data-metric="ph">5.9</b><span>pH</span></span>
-      <span class="metric"><b data-metric="air">21.4</b><span>Air &deg;C</span></span>
-      <span class="metric"><b data-metric="rh">68</b><span>RH %</span></span>
-      <span class="metric"><b data-metric="light">16</b><span>Light hrs</span></span>
+    <div class="art">
+      <img class="seal" src="/nabt-logo.png" alt="Nabt Farms logo" width="720" height="720" fetchpriority="high">
+      <div class="tag"><b data-t="hero.tagT">First harvest</b><span data-t="hero.tag">Seeds go in soon. Follow along on Instagram.</span></div>
     </div>
   </div>
+</section>
 
-  <!-- microgreens --------------------------------------------------- -->
-  <section class="band wrap" id="microgreens">
-    <div class="sec-head rv">
-      <p class="eyebrow">Crop 01 &middot; Microgreens</p>
-      <h2>Twelve varieties, <em>cut the morning they ship.</em></h2>
-      <p class="lead">Grown in trays under controlled light and nutrient dosing, so flavour and colour hold from harvest to plate. Order single varieties or a mix built around your menu.</p>
+<section class="pillars" aria-label="Why Nabt">
+  <div class="in">
+    <div class="pillar">
+      <svg viewBox="0 0 30 30" fill="none" stroke="#A3B552" stroke-width="1.8" aria-hidden="true"><circle cx="15" cy="13" r="5"/><path d="M15 18v8M6 26h18"/></svg>
+      <h3 data-t="p1t">Grown close</h3><p data-t="p1">In Greater Cairo. Delivered the day it's cut, cold the whole way.</p>
     </div>
-
-    <div class="crop-grid rv d1">
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-oval"/></svg><h3>Sunflower</h3><p>Nutty, thick-stemmed, satisfying crunch.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-lobed"/></svg><h3>Radish</h3><p>Sharp and peppery with vivid stems.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-tendril"/></svg><h3>Pea Shoots</h3><p>Sweet, tender, with curling tendrils.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-spade"/></svg><h3>Broccoli</h3><p>Mild and earthy. The everyday workhorse.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-oval"/></svg><h3>Basil</h3><p>Intensely aromatic, cut small and fresh.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-round"/></svg><h3>Beet</h3><p>Sweet and earthy with deep crimson stems.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-lacy"/></svg><h3>Coriander</h3><p>Citrus-forward and unmistakably fresh.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-lobed"/></svg><h3>Mustard</h3><p>Warm, bold heat that builds slowly.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-lobed"/></svg><h3>Arugula</h3><p>Peppery and crisp. Cuts through richness.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-heart"/></svg><h3>Amaranth</h3><p>Mild flavour, magenta colour that holds.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-round"/></svg><h3>Cabbage</h3><p>Clean and crunchy. Neutral base note.</p></article>
-      <article class="crop"><svg class="crop-glyph" viewBox="0 0 48 48" aria-hidden="true"><use href="#lf-grass"/></svg><h3>Wheatgrass</h3><p>Grown for juicing. Cut fresh to order.</p></article>
+    <div class="pillar">
+      <svg viewBox="0 0 30 30" fill="none" stroke="#A3B552" stroke-width="1.8" aria-hidden="true"><path d="M15 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/></svg>
+      <h3 data-t="p2t">Grown clean</h3><p data-t="p2">Hydroponic, with no pesticides. Water recirculates and the farm runs on solar power.</p>
     </div>
+    <div class="pillar">
+      <svg viewBox="0 0 30 30" fill="none" stroke="#A3B552" stroke-width="1.8" aria-hidden="true"><path d="M5 9h20M5 15h20M5 21h20"/></svg>
+      <h3 data-t="p3t">Grown the same</h3><p data-t="p3">The same size, taste and specification every week.</p>
+    </div>
+  </div>
+</section>
 
-    <p class="fineprint rv d2" style="margin-top:26px">Sold fresh-cut in single varieties or custom mixes. Pack sizes and minimum orders on request.</p>
-  </section>
+<section class="block" id="microgreens">
+  <div class="in">
+    <div class="head">
+      <span class="eyebrow" data-t="mg.eyebrow">Microgreens · 6 varieties</span>
+      <h2 data-t="mg.h">Small leaves. Big flavour.</h2>
+      <p data-t="mg.p">Cut young, between 7 and 18 days from seed, when flavour is at its peak. Order single varieties or a custom mix.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by flavour"></div>
+    <div class="varieties" id="varieties"></div>
+  </div>
+</section>
 
-  <!-- lettuce ------------------------------------------------------- -->
-  <section class="lettuce wrap" id="lettuce">
-    <div class="lettuce-in">
-      <div class="sec-head rv">
-        <p class="eyebrow">Crop 02 &middot; Batavia lettuce</p>
-        <h2>Batavia lettuce, <em>crisp all year.</em></h2>
+<section class="block lettuce" id="lettuce">
+  <div class="in">
+    <div class="lt-top">
+      <div class="head" style="margin-bottom:0">
+        <span class="eyebrow" data-t="lt.eyebrow">Lettuce · 3 varieties</span>
+        <h2 data-t="lt.h">Crisp heads, all year.</h2>
+        <p data-t="lt.p">Grown in water, so every head arrives clean, with the roots still on to stay fresh longer.</p>
       </div>
-      <p class="lead rv d1">Batavia sits between a crisphead and a loose leaf: dense enough to hold structure under dressing, open enough to keep a clean, sweet bite with none of the bitterness that comes from heat-stressed field lettuce.</p>
-      <p class="lead rv d1">Because we control light, nutrient and temperature, the heads that leave in August look like the heads that leave in February. That is the whole point of growing indoors, and it is what a kitchen actually buys.</p>
-      <div class="spec-row rv d2">
-        <span class="spec">Year-round supply</span>
-        <span class="spec">Zero pesticides</span>
-        <span class="spec">Same-day delivery</span>
-        <span class="spec">Whole heads</span>
-      </div>
+      <div class="facts"><span data-t="lt.f1">Whole heads</span><span data-t="lt.f2">Roots on</span><span data-t="lt.f3">Year-round</span><span data-t="lt.f4">No pesticides</span></div>
     </div>
-  </section>
+    <div class="heads">
+      <article class="lcard">
+        <div class="art"><img src="/photos/green-batavia.jpg" alt="Green Batavia lettuce" width="720" height="900" loading="lazy"></div>
+        <div class="meta"><h3 data-t="lg.n">Green Batavia</h3><span class="alt" data-t="lg.a">باتافيا خضراء</span><p data-t="lg.p">Sweet and crunchy, with wavy leaves. The everyday salad leaf.</p></div>
+      </article>
+      <article class="lcard">
+        <div class="art"><img src="/photos/red-batavia.jpg" alt="Red Batavia lettuce" width="720" height="900" loading="lazy"></div>
+        <div class="meta"><h3 data-t="lr.n">Red Batavia</h3><span class="alt" data-t="lr.a">باتافيا حمراء</span><p data-t="lr.p">Wine-red edges and a mild, sweet bite. Adds colour to any plate.</p></div>
+      </article>
+      <article class="lcard">
+        <div class="art"><img src="/photos/romaine.jpg" alt="Romaine lettuce" width="720" height="900" loading="lazy"></div>
+        <div class="meta"><h3 data-t="lc.n">Romaine</h3><span class="alt" data-t="lc.a">خس روماني</span><p data-t="lc.p">Long, crisp leaves with a fresh crunch. The classic for Caesar salad, burgers and shawarma.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <!-- how we grow --------------------------------------------------- -->
-  <section class="band wrap" id="how">
-    <div class="sec-head rv">
-      <p class="eyebrow">How we grow</p>
-      <h2>Precision at <em>every stage.</em></h2>
-      <p class="lead">Four steps, every cycle, every crop. Nothing here is left to the weather.</p>
+<section class="block" id="how">
+  <div class="in">
+    <div class="head">
+      <span class="eyebrow" data-t="how.eyebrow">How we grow</span>
+      <h2 data-t="how.h">Four steps from seed to your kitchen.</h2>
     </div>
     <div class="steps">
-      <div class="step rv"><span class="step-no">I</span><h3>Water and nutrient testing</h3><p>Every cycle opens with analysis of the nutrient solution and growing media, so conditions are right from day one rather than corrected on day ten.</p></div>
-      <div class="step rv d1"><span class="step-no">II</span><h3>Controlled growing</h3><p>Hydroponic and sandponic systems with automated nutrient delivery and continuous monitoring &mdash; cleaner, faster and more consistent than soil.</p></div>
-      <div class="step rv d2"><span class="step-no">III</span><h3>Harvest and grading</h3><p>Hand-cut at peak maturity, then graded before anything leaves the farm. Every batch, every time.</p></div>
-      <div class="step rv d3"><span class="step-no">IV</span><h3>Cold chain delivery</h3><p>Temperature-controlled from farm gate to your door, same day across Cairo and greater Egypt.</p></div>
+      <div class="step"><h3 data-t="s1t">Seed</h3><p data-t="s1">Untreated seed, sown by hand on clean trays.</p></div>
+      <div class="step"><h3 data-t="s2t">Water</h3><p data-t="s2">Roots grow in filtered water that recirculates, with measured nutrients.</p></div>
+      <div class="step"><h3 data-t="s3t">Watch</h3><p data-t="s3">Sensors track light, temperature and humidity around the clock.</p></div>
+      <div class="step"><h3 data-t="s4t">Cut and deliver</h3><p data-t="s4">Cut in the morning, chilled straight away and delivered the same day.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- standards ----------------------------------------------------- -->
-  <section class="band wrap" id="standards">
-    <div class="sec-head rv">
-      <p class="eyebrow">Standards</p>
-      <h2>Growing with the planet, <em>not against it.</em></h2>
-    </div>
-    <div class="stds rv d1">
-      <div class="std"><h3>Zero pesticides</h3><p>Closed growing systems mean there is nothing to spray, and no chemical residue to wash off.</p></div>
-      <div class="std"><h3>Water stewardship</h3><p>Closed-loop drip irrigation recirculates the nutrient solution instead of losing it to the ground.</p></div>
-      <div class="std"><h3>Solar powered</h3><p>On-site solar carries the growing rooms and cold storage through the day.</p></div>
-      <div class="std"><h3>Precision monitoring</h3><p>Sensors track EC, pH, temperature and humidity continuously, so problems surface before they reach a tray.</p></div>
-      <div class="std"><h3>Graded every batch</h3><p>Nothing ships that we would not put on our own pass. Rejected trays go to compost, not to customers.</p></div>
-    </div>
-  </section>
-
-  <!-- contact ------------------------------------------------------- -->
-  <section class="band wrap" id="contact">
-    <div class="contact-grid">
-      <div class="rv">
-        <p class="eyebrow">Get in touch</p>
-        <h2>Ready to grow <em>together?</em></h2>
-        <p class="lead" style="margin-top:1.4rem">Tell us what you cook, or what you stock. We will send pricing, pack formats and a sample box.</p>
-        <ul class="channels">
-          <li><dfn>Email</dfn><a href="mailto:contact@nabtfarms.com">contact@nabtfarms.com</a></li>
-          <li><dfn>WhatsApp</dfn><p>Available on request</p></li>
-          <li><dfn>Serving</dfn><p>Cairo and greater Egypt</p></li>
-        </ul>
+<section class="block chefs" id="chefs">
+  <div class="in">
+    <div>
+      <div class="head">
+        <span class="eyebrow" data-t="ch.eyebrow">For chefs, hotels and retailers</span>
+        <h2 data-t="ch.h">Try it in your kitchen before you commit.</h2>
+        <p data-t="ch.p">Tell us what you cook and we'll put together a free sample box from our first harvests.</p>
       </div>
-
-      <form class="form rv d1" id="inquiry" data-endpoint="https://formspree.io/f/mwvjaddv" novalidate>
-        <div class="duo">
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="f-biz">Business</label><input id="f-biz" name="business" type="text" autocomplete="organization"></div>
-        </div>
-        <div class="duo">
-          <div class="field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="f-tel">Phone</label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></div>
-        </div>
-        <div class="field">
-          <label for="f-type">What do you need</label>
-          <select id="f-type" name="inquiry_type">
-            <option>Restaurant or hotel supply</option>
-            <option>Supermarket or retail</option>
-            <option>Wholesale order</option>
-            <option>Sample box</option>
-            <option>Something else</option>
-          </select>
-        </div>
-        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" placeholder="Varieties, volumes, delivery days"></textarea></div>
-        <button class="btn btn-solid" type="submit" id="send">Send inquiry
-          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-        </button>
-        <p class="form-note" id="note" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <p class="fineprint"><img class="foot-mark" src="/nabt-logo-cream.png" alt="" width="22" height="22">Nabt Farms &middot; &copy; <span id="yr">2026</span> nabtfarms.com</p>
-      <ul class="foot-links">
-        <li><a href="#microgreens">Microgreens</a></li>
-        <li><a href="#lettuce">Lettuce</a></li>
-        <li><a href="#how">How we grow</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 22 22" fill="none" stroke="#A3B552" stroke-width="2" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><span data-t="ch.l1">The same specification and price every week</span></li>
+        <li><svg viewBox="0 0 22 22" fill="none" stroke="#A3B552" stroke-width="2" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><span data-t="ch.l2">Same-day cold-chain delivery across Greater Cairo</span></li>
+        <li><svg viewBox="0 0 22 22" fill="none" stroke="#A3B552" stroke-width="2" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><span data-t="ch.l3">Custom microgreen mixes for your menu</span></li>
+        <li><svg viewBox="0 0 22 22" fill="none" stroke="#A3B552" stroke-width="2" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><span data-t="ch.l4">One contact for every order, by email or phone</span></li>
       </ul>
     </div>
-  </footer>
+    <form class="card" id="sampleForm" action="https://formspree.io/f/mwvjaddv" method="POST" novalidate>
+      <input type="hidden" name="form" value="Sample box request">
+      <input type="hidden" name="_subject" value="Nabt Farms: sample box request">
+      <div class="f2">
+        <div class="fld"><label for="fName" data-t="f.name">Your name</label><input id="fName" name="name" autocomplete="name" required></div>
+        <div class="fld"><label for="fBiz" data-t="f.biz">Business name</label><input id="fBiz" name="business" autocomplete="organization"></div>
+      </div>
+      <div class="f2">
+        <div class="fld"><label for="fType" data-t="f.type">Business type</label>
+          <select id="fType" name="business_type">
+            <option data-t="o1">Restaurant</option><option data-t="o2">Hotel</option><option data-t="o3">Supermarket or shop</option><option data-t="o4">Catering</option><option data-t="o5">Other</option>
+          </select>
+        </div>
+        <div class="fld"><label for="fEmail" data-t="f.email">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@restaurant.com" dir="ltr" required></div>
+      </div>
+      <div class="f2">
+        <div class="fld"><label for="fPhone" data-t="f.phone">Phone</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+20 10 0000 0000" dir="ltr"></div>
+      </div>
+      <div class="fld"><label for="fMsg" data-t="f.msg">What do you cook?</label><textarea id="fMsg" name="message" data-tp="f.msgP" placeholder="Brunch menu, about 120 covers a day. Interested in sunflower and radish."></textarea></div>
+      <button type="submit" class="btn solid" id="sampleBtn" data-t="f.submit">Request a sample box</button>
+      <div class="msg" id="sampleMsg" role="status"></div>
+      <p class="form-note" data-t="f.note">We reply within one working day. You can also email contact@nabtfarms.com.</p>
+    </form>
+  </div>
+</section>
 
-</div>
+<section class="block home" id="home">
+  <div class="in">
+    <div>
+      <div class="head" style="margin-bottom:0">
+        <span class="eyebrow" data-t="hm.eyebrow">For your home</span>
+        <h2 data-t="hm.h">Fresh greens at your door, every week.</h2>
+        <p data-t="hm.p">Our online shop opens after the first harvest. Leave your email and we'll tell you the day it opens.</p>
+      </div>
+      <form class="wait" id="waitForm" action="https://formspree.io/f/mwvjaddv" method="POST" novalidate>
+        <input type="hidden" name="form" value="Home shop waitlist">
+        <input type="hidden" name="_subject" value="Nabt Farms: home shop waitlist">
+        <label for="wEmail" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="hm.label">Email address</label>
+        <input id="wEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com" dir="ltr">
+        <button type="submit" class="btn solid" id="waitBtn" data-t="hm.btn">Join the list</button>
+      </form>
+      <div class="msg" id="waitMsg" role="status" style="margin-top:8px"></div>
+      <p class="shelf" data-t="hm.shelf">Soon on supermarket shelves in Cairo too.</p>
+    </div>
+    <div class="box" aria-hidden="true">
+      <div class="tape"><span data-t="hm.tape">Cut today · قُطفت اليوم</span></div>
+      <div class="side">nabt<br><span style="font-family:var(--f-body);font-size:12px" data-t="hm.boxlbl">Home box</span></div>
+      <img class="seal" src="/nabt-logo.png" alt="" width="360" height="360" loading="lazy">
+    </div>
+  </div>
+</section>
+</main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="scene.js" defer></script>
+<footer class="site">
+  <div class="in">
+    <img class="seal" src="/nabt-logo.png" alt="" width="240" height="240" loading="lazy">
+    <p class="motto" data-t="motto">From better farming comes better living.</p>
+    <ul>
+      <li data-t="ft.loc">Greater Cairo, Egypt</li>
+      <li dir="ltr"><a href="mailto:contact@nabtfarms.com">contact@nabtfarms.com</a></li>
+      <li><a href="https://www.instagram.com/nabtfarms/" target="_blank" rel="noopener" dir="ltr">Instagram · @nabtfarms</a></li>
+    </ul>
+    <div class="copy"><span data-t="ft.c">© 2026 Nabt Farms</span><span data-t="ft.h">Hydroponic microgreens and lettuce, grown in Cairo.</span><span data-t="ft.ph">Product photos from Pexels until our first harvest.</span></div>
+  </div>
+</footer>
+
+<script src="/main.js" defer></script>
 </body>
 </html>
