@@ -47,19 +47,18 @@ a{color:inherit}
 .ital{font-family:var(--f-ital);font-style:italic;font-size:clamp(26px,3.4vw,44px);line-height:1.1;margin:0;animation:rise 1s .3s both}
 :lang(ar) .ital{font-family:var(--f-ar);font-style:normal;font-weight:500}
 
-/* giant photo-filled word, crossfading through the crops */
+/* giant word with drone footage playing inside it:
+   video underneath, a cream layer on top with the word in black, blended with "lighten"
+   so cream stays cream and the black letters reveal the video */
 h1{margin:clamp(2px,1vh,12px) 0 clamp(8px,1.6vh,18px);line-height:.86;font-weight:400;position:relative;animation:rise 1.1s .4s both}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.word{display:grid}
-.word span{grid-area:1/1;font-family:var(--f-mega);font-weight:900;font-stretch:125%;font-size:clamp(70px,min(19vw,20vh),300px);letter-spacing:-.01em;text-transform:uppercase;
-  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(rgba(26,51,31,.22),rgba(26,51,31,.22)),var(--img);background-size:cover;background-position:center 45%;
-  transition:opacity 1.6s ease;animation:pan 18s ease-in-out infinite alternate}
-.word span:not(.on){opacity:0}
-:lang(ar) .word span{font-family:"Readex Pro",sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(90px,min(22vw,26vh),320px);line-height:1.2;letter-spacing:0}
-@keyframes pan{from{background-position:25% 30%}to{background-position:75% 70%}}
-.crop{font-family:var(--f-ital);font-style:italic;font-size:17px;color:var(--olive-soft);min-height:1.4em;margin:0 0 4px;transition:opacity .6s}
-:lang(ar) .crop{font-family:var(--f-ar);font-style:normal;font-size:19px}
-
+.vword{position:relative;display:inline-block;isolation:isolate;vertical-align:top}
+.vword video{position:absolute;inset:2px;width:calc(100% - 4px)!important;height:calc(100% - 4px)!important;width:100%;height:100%;object-fit:cover;transition:opacity 1.4s ease;background:var(--olive)}
+.vword video:not(.on){opacity:0}
+.vword .tint{position:absolute;inset:2px;background:rgba(26,51,31,.24)}
+.vword .knock{position:relative;display:block;background:var(--ivory);mix-blend-mode:lighten;color:#000;
+  font-family:var(--f-mega);font-weight:900;font-stretch:125%;font-size:clamp(70px,min(19vw,20vh),300px);letter-spacing:-.01em;text-transform:uppercase;padding:0 .04em;line-height:.9}
+:lang(ar) .vword .knock{font-family:"Readex Pro",sans-serif;font-weight:700;font-stretch:100%;font-size:clamp(90px,min(22vw,26vh),320px);line-height:1.25;letter-spacing:0}
 .lede{max-width:500px;color:var(--ink-soft);font-size:16.5px;line-height:1.65;margin:clamp(14px,2.4vh,24px) auto 0;animation:rise 1s .55s both}
 form{display:flex;gap:10px;align-items:end;width:min(460px,100%);margin:26px auto 0;animation:rise 1s .65s both}
 input{flex:1;font:inherit;font-weight:400;font-size:16px;color:var(--root);background:transparent;border:0;border-bottom:1px solid var(--olive-soft);padding:10px 2px;border-radius:0;min-width:0}
@@ -98,8 +97,8 @@ button.pill:disabled{opacity:.6;cursor:wait}
   .kicker{font-size:10.5px;margin-bottom:12px}
   .frame{padding-top:56px;padding-bottom:118px}
   .seal{width:60px;margin-bottom:10px}
-  .word span{font-size:21vw}
-  :lang(ar) .word span{font-size:27vw}
+  .vword .knock{font-size:21vw}
+  :lang(ar) .vword .knock{font-size:27vw}
   .lede{font-size:15px;margin-top:10px}
   form{margin-top:16px}
   .msg{min-height:0;margin-top:6px}
@@ -125,15 +124,13 @@ button.pill:disabled{opacity:.6;cursor:wait}
     <p class="kicker" data-t="k">Hydroponic farm · Microgreens &amp; lettuce</p>
     <p class="ital" data-t="i1">Something fresh is growing</p>
     <h1><span class="vh" data-t="h">Nabt Farms is opening soon.</span>
-      <span class="word" aria-hidden="true" id="word">
-        <span class="on" data-t="w" style="--img:url(/photos/green-batavia.jpg)">Soon</span>
-        <span data-t="w" style="--img:url(/photos/sunflower.jpg)">Soon</span>
-        <span data-t="w" style="--img:url(/photos/basil.jpg)">Soon</span>
-        <span data-t="w" style="--img:url(/photos/broccoli.jpg)">Soon</span>
-        <span data-t="w" style="--img:url(/photos/radish.jpg)">Soon</span>
+      <span class="vword" aria-hidden="true">
+        <video class="on" muted playsinline preload="auto" poster="/video/drone-poster.jpg" src="/video/drone-824.mp4"></video>
+        <video muted playsinline preload="none"></video>
+        <span class="tint"></span>
+        <span class="knock" data-t="w">Soon</span>
       </span>
     </h1>
-    <p class="crop" id="crop" aria-hidden="true"></p>
     <p class="lede" data-t="p">Microgreens and lettuce grown in water, with no pesticides, cut the morning they reach you. Leave your email and you'll be the first to know when we open.</p>
 
     <form id="waitForm" action="https://formspree.io/f/mwvjaddv" method="POST" novalidate>
@@ -181,29 +178,37 @@ button.pill:disabled{opacity:.6;cursor:wait}
     p:"ميكروجرينز وخس مزروعين في الماية، من غير مبيدات، بيتقطفوا الصبح ويوصلولك في نفس اليوم. سيب إيميلك وهتكون أول واحد يعرف إمتى هنفتح.",
     lbl:"الإيميل", btn:"بلّغني", chef:"عندك مطعم أو فندق أو محل؟ <a href=\"mailto:contact@nabtfarms.com?subject=Sample%20box\">اطلب صندوق عينة مجاني</a>"
   };
-  const CROPS = {en:["Green Batavia","Sunflower shoots","Basil microgreens","Broccoli microgreens","Radish microgreens"], ar:["باتافيا خضراء","دوار الشمس","ميكروجرينز ريحان","ميكروجرينز بروكلي","ميكروجرينز فجل"]};
   const MSG = {en:{err:"Enter a valid email address, like name@example.com.", sending:"Sending…", ok:"You're on the list. We'll email you the day we open.", fail:"That didn't send. Email contact@nabtfarms.com and we'll add you."},
                ar:{err:"اكتب إيميل صحيح، زي name@example.com.", sending:"جاري الإرسال…", ok:"اتسجلت. هنبعتلك إيميل يوم ما نفتح.", fail:"الرسالة متبعتتش. ابعتلنا على contact@nabtfarms.com وهنضيفك."}};
-  let lang = 'en', i = 0;
+  let lang = 'en';
   try{ const s = localStorage.getItem('nabt-lang'); if (s === 'ar' || s === 'en') lang = s; }catch(e){}
-  const crop = document.getElementById('crop'), layers = [...document.querySelectorAll('#word span')];
   function apply(){
     const r = document.documentElement; r.lang = lang; r.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-t]').forEach(el => { if (el.dataset.en === undefined) el.dataset.en = el.innerHTML; el.innerHTML = lang === 'ar' ? (AR[el.dataset.t] || el.dataset.en) : el.dataset.en; });
     const b = document.getElementById('langBtn'); b.textContent = lang === 'ar' ? 'English' : 'عربي'; b.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التحويل للعربي');
     document.title = lang === 'ar' ? 'مزارع نبت | قريبًا في القاهرة' : 'Nabt Farms | Opening soon in Cairo';
-    crop.textContent = CROPS[lang][i];
     const m = document.getElementById('waitMsg'); if (!m.classList.contains('ok')){ m.textContent = ''; m.className = 'msg'; }
     try{ localStorage.setItem('nabt-lang', lang); }catch(e){}
   }
   document.getElementById('langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; apply(); });
 
-  /* ---- crossfade the photo inside the word ---- */
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    setInterval(() => {
-      layers[i].classList.remove('on'); i = (i + 1) % layers.length; layers[i].classList.add('on');
-      crop.style.opacity = 0; setTimeout(() => { crop.textContent = CROPS[lang][i]; crop.style.opacity = 1; }, 600);
-    }, 4200);
+  /* ---- drone footage inside the word: three clips, crossfading ---- */
+  const CLIPS = ['/video/drone-824.mp4','/video/drone-828.mp4','/video/drone-827.mp4'];
+  const vids = [...document.querySelectorAll('.vword video')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  if (!still){
+    let k = 0, cur = 0;
+    const next = () => {
+      const a = vids[cur], b = vids[1 - cur];
+      k = (k + 1) % CLIPS.length;
+      b.src = CLIPS[k]; b.currentTime = 0;
+      b.play().then(() => { b.classList.add('on'); a.classList.remove('on'); cur = 1 - cur; setTimeout(() => a.pause(), 1500); }).catch(() => {});
+    };
+    vids.forEach(v => v.addEventListener('timeupdate', () => {
+      if (v === vids[cur] && v.duration && v.currentTime > v.duration - 1.4 && !v.dataset.handoff){ v.dataset.handoff = 1; next(); }
+    }));
+    vids.forEach(v => v.addEventListener('play', () => { delete v.dataset.handoff; }));
+    vids[0].play().catch(() => {});
   }
 
   /* ---- waitlist (Formspree → contact@nabtfarms.com) ---- */

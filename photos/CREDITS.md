@@ -16,3 +16,9 @@ All from Pexels (Pexels License: free for commercial use, no attribution require
 | basil.jpg | https://www.pexels.com/photo/green-leaf-vegetable-on-a-white-cloth-6330446/ |
 
 Not variety-exact: wild-radish, arugula and broccoli show generic microgreens from the same studio series. Replace with Nabt's own photos first.
+
+## Drone footage (video/, coming-soon page)
+From Mixkit (Mixkit free licence, commercial use, no attribution required). Trimmed to 9 s and compressed.
+- drone-824.mp4: https://mixkit.co/free-stock-video/top-aerial-view-of-a-lot-of-greenhouses-824/
+- drone-828.mp4: https://mixkit.co/free-stock-video/aerial-view-of-a-road-between-greenhouses-828/
+- drone-827.mp4: https://mixkit.co/free-stock-video/a-road-between-a-big-green-agriculture-field-827/
