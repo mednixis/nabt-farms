@@ -39,7 +39,7 @@ a{color:inherit}
 
 /* 1 · the film: always full-frame and sharp */
 .film{position:absolute;inset:0;z-index:0}
-.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.6s ease-in-out}
 .film video:not(.on){opacity:0}
 
 /* 2 · cream layer with SOON cut out; it grows and fades to open the film */
@@ -145,8 +145,8 @@ button.pill:disabled{opacity:.6;cursor:wait}
   <div class="frame" id="frame">
     <div class="film" aria-hidden="true">
       <video class="on" muted playsinline preload="auto" poster="/video/clip-poster.jpg" src="/video/clip-lettuce.mp4"></video>
-      <video muted playsinline preload="none"></video>
-      <video muted playsinline preload="none"></video>
+      <video muted playsinline preload="auto"></video>
+      <video muted playsinline preload="auto"></video>
     </div>
 
     <div class="knock" aria-hidden="true"><span class="k" data-t="w">Soon</span></div>
@@ -239,24 +239,32 @@ button.pill:disabled{opacity:.6;cursor:wait}
   /* ---- film: three clips crossfading in a loop ---- */
   const CLIPS = ['/video/clip-lettuce.mp4','/video/clip-hydro.mp4','/video/clip-microgreens.mp4'];
   const vids = [...document.querySelectorAll('.film video')];
-  let cur = 0;
+  const LEAD = 2.2;   /* seconds before the end that the next clip starts */
+  let cur = 0, busy = false;
+  /* fade only once the new clip has a real frame on screen */
+  function painted(v, cb){
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => cb());
+    else if (v.readyState >= 3) requestAnimationFrame(cb);
+    else v.addEventListener('playing', () => requestAnimationFrame(cb), { once: true });
+  }
   function show(i){
-    const v = vids[i];
-    if (!v.getAttribute('src')) v.src = CLIPS[i];
-    v.currentTime = 0;
-    v.play().then(() => {
+    const v = vids[i], prev = vids[cur];
+    busy = true;
+    if (v.currentTime > 0.05) v.currentTime = 0;
+    v.play().then(() => painted(v, () => {
       vids.forEach((x, j) => x.classList.toggle('on', j === i));
-      const prev = cur; cur = i;
-      if (prev !== i) setTimeout(() => vids[prev].pause(), 1300);
-    }).catch(() => {});
-    const nx = vids[(i + 1) % vids.length];
-    if (!nx.getAttribute('src')){ nx.preload = 'auto'; nx.src = CLIPS[(i + 1) % vids.length]; }
+      const was = cur; cur = i;
+      setTimeout(() => {
+        busy = false;
+        if (was !== i){ prev.pause(); prev.currentTime = 0; }   /* rewound and ready for next time */
+      }, 1700);
+    })).catch(() => { busy = false; });
   }
   if (!reduce && !saveData){
+    vids.forEach((v, i) => { v.loop = true; v.preload = 'auto'; if (!v.getAttribute('src')) v.src = CLIPS[i]; });
     vids.forEach((v, i) => v.addEventListener('timeupdate', () => {
-      if (i === cur && v.duration && v.currentTime > v.duration - 1.3 && !v.dataset.h){ v.dataset.h = 1; show((i + 1) % vids.length); }
+      if (i === cur && !busy && v.duration && v.currentTime > v.duration - LEAD) show((i + 1) % vids.length);
     }));
-    vids.forEach(v => v.addEventListener('play', () => { delete v.dataset.h; }));
     show(0);
   }
 
