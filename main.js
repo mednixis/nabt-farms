@@ -22,7 +22,7 @@
     "s1t":"البذرة","s1":"بذور غير معالجة، بتتزرع بإيدينا في صواني نضيفة.",
     "s2t":"الماية","s2":"الجذور بتكبر في ماية مفلترة بتلف في دورة مقفولة، بمغذيات محسوبة.",
     "s3t":"المتابعة","s3":"حساسات بتتابع الإضاءة والحرارة والرطوبة طول اليوم.",
-    "s4t":"القطف والتوصيل","s4":"بتتقطف الصبح، بتتبرد على طول، وبتوصل في نفس اليوم.",
+    "s4t":"الحصاد","s4":"بتتقطف الصبح، بتتبرد على طول، وبتوصل في نفس اليوم.",
     "ch.eyebrow":"للمطاعم والفنادق والمحلات","ch.h":"جرّبها في مطبخك قبل ما تقرر.",
     "ch.p":"قولنا بتطبخوا إيه، وهنجهزلكم صندوق عينة مجاني من أول حصاد.",
     "ch.l1":"نفس المواصفات ونفس السعر كل أسبوع","ch.l2":"توصيل مبرّد في نفس اليوم في القاهرة الكبرى","ch.l3":"خلطات ميكروجرينز مخصوصة للمنيو بتاعك","ch.l4":"جهة تواصل واحدة لكل الطلبات، بالإيميل أو التليفون",
@@ -33,6 +33,13 @@
     "hm.eyebrow":"للبيت","hm.h":"خضرة فريش لحد باب البيت كل أسبوع.",
     "hm.p":"المتجر الأونلاين هيفتح بعد أول حصاد. سيب إيميلك وهنقولك يوم ما يفتح.",
     "hm.label":"الإيميل","hm.btn":"سجّلني","hm.shelf":"وقريبًا على رفوف السوبرماركت في القاهرة.","hm.tape":"قُطفت اليوم · Cut today","hm.boxlbl":"صندوق البيت",
+    "bar":"قريبًا في القاهرة الكبرى · <a href=\"#chefs\">صناديق عينات مجانية للمطاعم</a>",
+    "hero.k1":"مزروعة باهتمام","hero.k2":"في القاهرة الكبرى","hero.i1":"اتقطفت الصبح","hero.word":"طازة","hero.i2":"ووصلت مطبخك في نفس اليوم",
+    "hero.h":"ميكروجرينز وخس طازة، توصل مطبخك في نفس اليوم.","hero.cue":"ابدأ الرحلة",
+    "st.1":"خس روماني","st.2":"فجل","st.3":"باتافيا حمراء","st.4":"دوار الشمس",
+    "pn.eyebrow":"قريبًا","pn.h":"مزرعة على بُعد مشوار قصير من مطبخك","pn.p":"أول حصاد قرّب. ده اللي تقدر تعتمد عليه من أول صندوق.","pn.link":"تابع أول حصاد",
+    "n1":"واحد","n2":"اتنين","n3":"تلاتة","n4":"أربعة",
+    "cl.h":"الطعم هو اللي بيقنع. خلينا نبعتلك صندوق من أول حصاد لمطبخك.","cl.b":"اطلب صندوق عينة","cl.n":"صناديق العينات للمطاعم والفنادق والمحلات.",
     "ft.loc":"القاهرة الكبرى، مصر","ft.c":"© ٢٠٢٦ مزارع نبت","ft.ph":"صور المنتجات من Pexels لحد أول حصاد.","ft.h":"ميكروجرينز وخس مزروعين في الماية في القاهرة."
   };
   const MSG = {
@@ -100,6 +107,7 @@
     document.title = lang === 'ar' ? 'مزارع نبت | ميكروجرينز وخس مزروع في الماية في القاهرة' : 'Nabt Farms | Hydroponic Microgreens and Lettuce in Cairo';
     ['sampleMsg','waitMsg'].forEach(id => { const m = document.getElementById(id); if (!m.classList.contains('ok')){ m.textContent = ''; m.className = 'msg'; } });
     renderVarieties();
+    if (typeof show === 'function') show(cur);
     try{ localStorage.setItem('nabt-lang', lang); }catch(e){}
   }
   document.getElementById('langBtn').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); });
@@ -135,6 +143,20 @@
     const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', open);
   });
   nav.addEventListener('click', e => { if (e.target.closest('a')){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+
+  /* ---------- how-we-grow chapters ---------- */
+  const tabs = [...document.querySelectorAll('.chap-nav button')], steps = [...document.querySelectorAll('.chap-body p')], fill = document.getElementById('chapFill');
+  let cur = 0, timer = null;
+  function show(i){
+    cur = i;
+    tabs.forEach((t,j) => t.setAttribute('aria-selected', j === i));
+    steps.forEach((p,j) => p.hidden = j !== i);
+    fill.style.transform = `translateX(${(document.documentElement.dir === 'rtl' ? -1 : 1) * i * 100}%)`;
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function auto(){ clearInterval(timer); if (!reduce) timer = setInterval(() => show((cur + 1) % tabs.length), 4200); }
+  tabs.forEach((t,i) => t.addEventListener('click', () => { show(i); clearInterval(timer); }));
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? auto() : clearInterval(timer)), {threshold:.4}).observe(document.getElementById('how'));
 
   applyLang();
 })();
